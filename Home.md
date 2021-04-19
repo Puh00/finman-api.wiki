@@ -12,3 +12,7 @@ Welcome to the DAT257-Sony-Walkman wiki!
 * Write sensible and informative commit messages
 * Add co-author when applicable 
 
+## Meet the team
+<a href="https://github.com/Puh00/DAT257-Sony-Walkman/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Puh00/DAT257-Sony-Walkman" />
+</a>
