@@ -2,9 +2,8 @@ Welcome to the DAT257-Sony-Walkman wiki!
 
 ## Definition of done
 * Acceptance criteria has been met
-* Application builds and compiles
 * Code is documented
-* Code is peer-reviewed
+* Code is peer-reviewed by at least one team member
 * Code has passed tests
 
 ## Rules
