@@ -1,6 +1,6 @@
 # API Documention
 
-- The code snippets shows how to send requests to the api
+- The code snippets shows how to send requests to the api with **axios**
   - Functions in code snippets are explained in the same order below
 - Whitespaces in a string must be replaced with "%20" (If sent as a **PathVariable**)
   - i.e [itemName](https://github.com/Puh00/finman-api/wiki/_new#products) in ```deleteProduct(...)```  and [oldName](https://github.com/Puh00/finman-api/wiki/_new#products) in ```updateProduct(...)```
@@ -10,22 +10,22 @@ String item_name_1 = "Gustav Adolf"   // invalid
 String item_name_2 = "Gustav%20Adolf" // valid
 ```
 
-## Table of Contents
+# Table of Contents
 - [Invoices](https://github.com/Puh00/finman-api/wiki/_new#invoices)
+  - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation/_edit#post)
 - [Products](https://github.com/Puh00/finman-api/wiki/_new#products)
+  - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation/_edit#post-1)
+  - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation/_edit#get)
+  - [PUT](https://github.com/Puh00/finman-api/wiki/API-Documentation/_edit#put)
+  - [DELETE](https://github.com/Puh00/finman-api/wiki/API-Documentation/_edit#delete)
 
-# Shared across all code snippets
+# Invoices
 
 ```javascript
 import axios from "axios";
 
 const INVOICE_API_BASE_URL = "http://localhost:8080/api/invoices/";
-const PRODUCT_API_BASE_URL = "http://localhost:8080/api/products/";
-```
 
-# Invoices
-
-```javascript
 class InvoiceService {
   createInvoice(invoice) {
     return axios.post(INVOICE_API_BASE_URL, invoice);
@@ -75,6 +75,10 @@ Creates a new invoice, along with its items
 # Products
 
 ```javascript
+import axios from "axios";
+
+const PRODUCT_API_BASE_URL = "http://localhost:8080/api/products/";
+
 class ProductService {
   createProduct(product) {
     return axios.post(PRODUCT_API_BASE_URL, product);
