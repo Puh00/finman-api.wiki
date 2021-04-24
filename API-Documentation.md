@@ -11,13 +11,13 @@ String item_name_2 = "Gustav%20Adolf" // valid
 ```
 
 # Table of Contents
-- [Invoices](https://github.com/Puh00/finman-api/wiki/_new#invoices)
-  - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation/_edit#post)
-- [Products](https://github.com/Puh00/finman-api/wiki/_new#products)
-  - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation/_edit#post-1)
-  - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation/_edit#get)
-  - [PUT](https://github.com/Puh00/finman-api/wiki/API-Documentation/_edit#put)
-  - [DELETE](https://github.com/Puh00/finman-api/wiki/API-Documentation/_edit#delete)
+- [Invoices](https://github.com/Puh00/finman-api/wiki/API-Documentation#invoices)
+  - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post)
+- [Products](https://github.com/Puh00/finman-api/wiki/API-Documentation#products)
+  - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post-1)
+  - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation#get)
+  - [PUT](https://github.com/Puh00/finman-api/wiki/API-Documentation#put)
+  - [DELETE](https://github.com/Puh00/finman-api/wiki/API-Documentation#delete)
 
 # Invoices
 
