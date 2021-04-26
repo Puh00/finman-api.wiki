@@ -24,7 +24,7 @@ String item_name_2 = "Gustav%20Adolf" // valid
 ```javascript
 import axios from "axios";
 
-const INVOICE_API_BASE_URL = "http://localhost:8080/api/invoices/";
+const INVOICE_API_BASE_URL = "https://finman-api.herokuapp.com/api/invoices/";
 
 class InvoiceService {
   createInvoice(invoice) {
@@ -77,7 +77,7 @@ Creates a new invoice, along with its items
 ```javascript
 import axios from "axios";
 
-const PRODUCT_API_BASE_URL = "http://localhost:8080/api/products/";
+const PRODUCT_API_BASE_URL = "https://finman-api.herokuapp.com/api/products/";
 
 class ProductService {
   createProduct(product) {
