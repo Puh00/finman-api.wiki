@@ -13,6 +13,7 @@ String item_name_2 = "Gustav%20Adolf" // valid
 # Table of Contents
 - [Invoices](https://github.com/Puh00/finman-api/wiki/API-Documentation#invoices)
   - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post)
+  - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation#get)
 - [Products](https://github.com/Puh00/finman-api/wiki/API-Documentation#products)
   - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post-1)
   - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation#get)
@@ -71,6 +72,75 @@ Creates a new invoice, along with its items
   ]
 }
 ```
+## GET
+
+Given a account email, find all emails related to that account.
+
+### PathVariables
+
+- {source} =: the email of an account
+
+### HTTP Status responses
+
+- FOUND (302)
+  - If found at least one invoice
+- NOT_FOUND (404)
+  - If the account has no invoice
+
+### Example response body
+Assuming the path variable {source}="berti@hotmail.se". In the first invoice the `source` is not "berti@hotmail.se" but since the `buyer` is the same as the customer id of "berti@hotmail.se", it is still fetched.
+
+```json
+[
+  {
+    "source": "appa@gmail.se",
+    "serialNumber": "8ada6be8-a81c-4275-9bec-514ba37c1d7d",
+    "vat": 25,
+    "ocr": "893247921",
+    "invoiceDate": "1999-08-29",
+    "expiryDate": "1999-09-13",
+    "bankgiro": "03333337",
+    "seller": "finman@block.chain",
+    "buyer": 2,
+    "isPaid": false,
+    "items": [
+      {
+        "owner": "berti@hotmail.se",
+        "name": "Mayonnaise",
+        "price": 54,
+        "amount": 2
+      },
+      {
+        "owner": "berti@hotmail.se",
+        "name": "Premium Handcrafted Special Omega Deluxe Edition Lard",
+        "price": 169,
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "source": "berti@hotmail.se",
+    "serialNumber": "74645d1c-9d33-417f-bce7-ba3bc7079776",
+    "vat": 25,
+    "ocr": "432133392",
+    "invoiceDate": "1988-03-23",
+    "expiryDate": "1995-04-01",
+    "bankgiro": "05352567",
+    "seller": "finman@block.chain",
+    "buyer": 3,
+    "isPaid": false,
+    "items": [
+      {
+        "owner": "appa@gmail.se",
+        "name": "Booba Tea",
+        "price": 25,
+        "amount": 50
+      }
+    ]
+  }
+]
+```
+
 
 # Products
 
@@ -137,7 +207,7 @@ Retrieves all of the products belonging to the specified account
 - BAD_REQUEST (400)
   - See details in the error message
 
-### Example **_response_** body
+### Example response body
 
 ```json
 [
