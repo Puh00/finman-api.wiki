@@ -89,7 +89,7 @@ class ProductService {
   }
 
   updateProduct(oldName, product) {
-    return axios.get(PRODUCT_API_BASE_URL + product.owner + "/" + oldName, product);
+    return axios.put(PRODUCT_API_BASE_URL + product.owner + "/" + oldName, product);
   }
 
   deleteProduct(ownerId, itemName) {
