@@ -37,8 +37,6 @@ export default new InvoiceService();
 
 ## POST
 
-**WORK IN PROGRESS, DO NOT TRUST THIS**
-
 Creates a new invoice, along with its items
 
 ### HTTP Status responses
@@ -50,30 +48,44 @@ Creates a new invoice, along with its items
 
 ### Example request body
 
+The bare minimum you need to provide for an invoice are:
+
+- The invoice creation date and expiry date.
+- The seller's mail address.
+- The customer's info in a JSON object.
+- The items in a JSON array.
+
 ```json
 {
-  "ocr": "426523684",
   "invoiceDate": "2021-04-16",
   "expiryDate": "2021-04-25",
-  "bankgiro": "",
-  "seller": 3,
-  "buyer": 2,
+  "seller": "finman@block.chain",
+  "customer": {
+    "name": "Alex",
+    "address": "Noob Road 69",
+    "zipCode": "42069",
+    "city": "Gamer Town",
+    "country": "Sweden",
+    "telephone": "0760473396",
+    "email": "appa@gmail.se"
+  },
   "items": [
     {
-      "owner": 1,
-      "name": "Booba Tea",
-      "price": 25,
-      "amount": 3
+      "owner": "berti@hotmail.se",
+      "name": "Mayonnaise",
+      "price": 54,
+      "amount": 2
     },
     {
-      "owner": 1,
-      "name": "Hot Dog",
-      "price": 45,
-      "amount": 5
+      "owner": "berti@hotmail.se",
+      "name": "Premium Handcrafted Special Omega Deluxe Edition Lard",
+      "price": 169,
+      "amount": 2
     }
   ]
 }
 ```
+
 ## GET
 
 Given a account email, find all emails related to that account.
@@ -90,7 +102,8 @@ Given a account email, find all emails related to that account.
   - If the account has no invoice
 
 ### Example response body
-Assuming the path variable {source}="berti@hotmail.se". In the first invoice the `source` is not "berti@hotmail.se" but since the `buyer` is the same as the customer id of "berti@hotmail.se", it is still fetched.
+
+The GET-method fetches both all sent invoices and all received invoices as it shows below.
 
 ```json
 [
@@ -103,7 +116,15 @@ Assuming the path variable {source}="berti@hotmail.se". In the first invoice the
     "expiryDate": "1999-09-13",
     "bankgiro": "03333337",
     "seller": "finman@block.chain",
-    "buyer": 2,
+    "customer": {
+      "name": "Dante",
+      "address": "Hell District 678",
+      "zipCode": "666666",
+      "city": "Heaven",
+      "country": "Hell",
+      "telephone": "7012356671",
+      "email": "berti@hotmail.se"
+    },
     "isPaid": false,
     "items": [
       {
@@ -129,7 +150,15 @@ Assuming the path variable {source}="berti@hotmail.se". In the first invoice the
     "expiryDate": "1995-04-01",
     "bankgiro": "05352567",
     "seller": "finman@block.chain",
-    "buyer": 3,
+    "customer": {
+      "name": "Alex",
+      "address": "Noob Road 69",
+      "zipCode": "42069",
+      "city": "Gamer Town",
+      "country": "Sweden",
+      "telephone": "0760473396",
+      "email": "appa@gmail.se"
+    },
     "isPaid": false,
     "items": [
       {
@@ -142,7 +171,6 @@ Assuming the path variable {source}="berti@hotmail.se". In the first invoice the
   }
 ]
 ```
-
 
 # Products
 
