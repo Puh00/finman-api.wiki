@@ -226,7 +226,7 @@ Retrieves all of the products belonging to the specified account
 
 ### PathVariables
 
-- {ownerId} =: the id of the account
+- {ownerId} =: the mail address of the account
 
 ### HTTP Status responses
 
@@ -242,13 +242,19 @@ Retrieves all of the products belonging to the specified account
 ```json
 [
   {
-    "owner": 1,
+    "owner": "appa@gmail.se",
+    "name": "Bacon strips",
+    "price": 35,
+    "amount": 0
+  },
+  {
+    "owner": "appa@gmail.se",
     "name": "Booba Tea",
     "price": 25,
     "amount": 0
   },
   {
-    "owner": 1,
+    "owner": "appa@gmail.se",
     "name": "Hot dog",
     "price": 45,
     "amount": 0
@@ -262,16 +268,16 @@ Updates a product
 
 ### PathVariables
 
-- {product.owner} =: the id of the account
+- {product.owner} =: the mail address of the account
 - {oldName}       =: the previous name of the product
 
 ### Example request body
 
 ```json
 {
-  "owner": 3,
-  "name": "Eggs",
-  "price": 32
+  "owner": "appa@gmail.se",
+  "name": "Tamako 20 pack",
+  "price": 69
 }
 ```
 
@@ -290,7 +296,7 @@ Deletes a product
 
 ### PathVariables
 
-- {ownerId}  =: the id of the account
+- {ownerId}  =: the mail address of the account
 - {itemName} =: the name of the product
 
 ### HTTP Status responses
