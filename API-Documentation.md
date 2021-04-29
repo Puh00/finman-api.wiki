@@ -37,6 +37,8 @@ export default new InvoiceService();
 
 ## POST
 
+**WORK IN PROGRESS, DO NOT TRUST THIS**
+
 Creates a new invoice, along with its items
 
 ### HTTP Status responses
