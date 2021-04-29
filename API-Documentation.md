@@ -214,9 +214,9 @@ Creates a product for the specified account
 
 ```json
 {
-  "owner": 3,
-  "name": "Eggs",
-  "price": 32
+  "owner": "appa@gmail.se",
+  "name": "Tamako 16 pack",
+  "price": 57
 }
 ```
 
