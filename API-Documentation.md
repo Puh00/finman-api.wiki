@@ -50,6 +50,7 @@ Creates a new invoice, along with its items
 
 The bare minimum you need to provide for an invoice are:
 
+- The mail address of the account that creates this invoice.
 - The invoice creation date and expiry date.
 - The seller's mail address.
 - The customer's info in a JSON object.
@@ -57,6 +58,7 @@ The bare minimum you need to provide for an invoice are:
 
 ```json
 {
+  "source": "berti@hotmail,se",
   "invoiceDate": "2021-04-16",
   "expiryDate": "2021-04-25",
   "seller": "finman@block.chain",
