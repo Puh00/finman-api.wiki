@@ -58,7 +58,7 @@ The bare minimum you need to provide for an invoice are:
 
 ```json
 {
-  "source": "berti@hotmail,se",
+  "source": "berti@hotmail.se",
   "invoiceDate": "2021-04-16",
   "expiryDate": "2021-04-25",
   "seller": "finman@block.chain",
