@@ -11,15 +11,42 @@ String item_name_2 = "Gustav%20Adolf" // valid
 ```
 
 # Table of Contents
-- [Invoices](https://github.com/Puh00/finman-api/wiki/API-Documentation#invoices)
+- [Send Invoice](https://github.com/Puh00/finman-api/wiki/API-Documentation#send%20invoice)
   - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post)
+- [Invoices](https://github.com/Puh00/finman-api/wiki/API-Documentation#invoices)
+  - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post-1)
   - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation#get)
 - [Products](https://github.com/Puh00/finman-api/wiki/API-Documentation#products)
-  - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post-1)
+  - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post-2)
   - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation#get)
   - [PUT](https://github.com/Puh00/finman-api/wiki/API-Documentation#put)
   - [DELETE](https://github.com/Puh00/finman-api/wiki/API-Documentation#delete)
 
+# Send Invoice
+
+Endpoint: `BASE_URL/api/send-invoice`
+
+## POST
+
+Sends a PDF file to a given address.
+
+### HTTP Status responses
+
+- OK (200)
+  - If the mail was successfully sent
+- BAD_REQUEST (400)
+  - If the mail failed to send
+
+### Request body
+
+The request body expects to be a form with two key-value pairs.
+
+| Key  | Value                           |
+|:----:|:-------------------------------:|
+| file | The PDF file                    |
+| to   | The address to send the mail to |
+
+***
 # Invoices
 
 ```javascript
@@ -174,6 +201,7 @@ The GET-method fetches both all sent invoices and all received invoices as it sh
 ]
 ```
 
+***
 # Products
 
 ```javascript
