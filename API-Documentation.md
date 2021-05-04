@@ -11,7 +11,7 @@ String item_name_2 = "Gustav%20Adolf" // valid
 ```
 
 # Table of Contents
-- [Send Invoice](<https://github.com/Puh00/finman-api/wiki/API-Documentation#send invoice>)
+- [Send Invoice](<https://github.com/Puh00/finman-api/wiki/API-Documentation#send-invoice>)
   - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post)
 - [Invoices](https://github.com/Puh00/finman-api/wiki/API-Documentation#invoices)
   - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post-1)
