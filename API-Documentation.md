@@ -39,7 +39,7 @@ Sends a PDF file to a given address.
 
 ### Request body
 
-The request body expects to be a form with two key-value pairs.
+The request body expects to be a form-data with two key-value pairs.
 
 | Key  | Value                           |
 |:----:|:-------------------------------:|
@@ -64,18 +64,29 @@ export default new InvoiceService();
 
 ## POST
 
-Creates a new invoice, along with its items
+Creates a new invoice and sends the PDF file to the specified mail address.
 
 ### HTTP Status responses
 
 - CREATED (201)
-  - if an invoice was created successfully
+  - If an invoice was created successfully
 - BAD_REQUEST (400)
-  - See details in the error message
+  - Many error can occur here so see the details in the error message
 
-### Example request body
+### Request body
 
-The bare minimum you need to provide for an invoice are:
+The request body is expected to be a form-data with following key-value pairs:
+
+| Key     | Value                                     |
+|:-------:|:-----------------------------------------:|
+| invoice | The JSON file containing the invoice JSON |
+| file    | The PDF file                              |
+| to      | The address to send the mail to           |
+
+
+### The JSON schema
+
+The minimum you need for the invoice JSON:
 
 - The mail address of the account that creates this invoice.
 - The invoice creation date and expiry date.
