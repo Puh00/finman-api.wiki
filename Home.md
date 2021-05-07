@@ -9,7 +9,7 @@ Welcome to the DAT257-Sony-Walkman wiki!
 * Application builds, compiles, and is functional
 
 ## Rules
-* Always format code before pull request
+* Format code before pull request
 * Write sensible and informative commit messages
 * Add co-author when applicable 
 
