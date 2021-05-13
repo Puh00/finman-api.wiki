@@ -109,21 +109,20 @@ The minimum you need for the invoice JSON:
     "telephone": "0760473396",
     "email": "appa@gmail.se"
   },
-  "items": [
+  "invoiceItems": [
     {
-      "owner": "berti@hotmail.se",
       "name": "Mayonnaise",
       "price": 54,
       "amount": 2
     },
     {
-      "owner": "berti@hotmail.se",
       "name": "Premium Handcrafted Special Omega Deluxe Edition Lard",
       "price": 169,
       "amount": 2
     }
   ]
 }
+
 ```
 
 ## GET
