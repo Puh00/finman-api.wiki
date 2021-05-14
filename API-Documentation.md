@@ -152,7 +152,7 @@ Given a account email, find all emails related to that account.
 
 ### HTTP Status responses
 
-- FOUND (302)
+- OK (200)
   - If found at least one invoice
 - NOT_FOUND (404)
   - If the account has no invoice
@@ -287,7 +287,7 @@ Retrieves all of the products belonging to the specified account
 
 ### HTTP Status responses
 
-- FOUND (302)
+- OK (200)
   - If the account had some items
 - NOT_FOUND (404)
   - If the account has no items
