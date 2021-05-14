@@ -1,15 +1,3 @@
-# API Documention
-
-- The code snippets shows how to send requests to the api with **axios**
-  - Functions in code snippets are explained in the same order below
-- Whitespaces in a string must be replaced with "%20" (If sent as a **PathVariable**)
-  - i.e [itemName](https://github.com/Puh00/finman-api/wiki/_new#products) in ```deleteProduct(...)```  and [oldName](https://github.com/Puh00/finman-api/wiki/_new#products) in ```updateProduct(...)```
-
-```java
-String item_name_1 = "Gustav Adolf"   // invalid
-String item_name_2 = "Gustav%20Adolf" // valid
-```
-
 # Table of Contents
 - [Send Invoice](<https://github.com/Puh00/finman-api/wiki/API-Documentation#send-invoice>)
   - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post)
