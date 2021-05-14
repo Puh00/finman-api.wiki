@@ -63,7 +63,7 @@ class InvoiceService {
       data: formData,
     }).then(
       (res) => {
-        console.log("Succes" + JSON.stringify(res));
+        console.log("Success" + JSON.stringify(res));
       },
       (err) => {
         console.log("Failed" + JSON.stringify(err));
