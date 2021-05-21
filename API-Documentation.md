@@ -4,8 +4,11 @@
 - [Invoices](https://github.com/Puh00/finman-api/wiki/API-Documentation#invoices)
   - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post-1)
   - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation#get)
-- [Products](https://github.com/Puh00/finman-api/wiki/API-Documentation#products)
+- [Customer](https://github.com/Puh00/finman-api/wiki/API-Documentation#customer)
   - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post-2)
+  - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation#get)
+- [Products](https://github.com/Puh00/finman-api/wiki/API-Documentation#products)
+  - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post-3)
   - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation#get)
   - [PUT](https://github.com/Puh00/finman-api/wiki/API-Documentation#put)
   - [DELETE](https://github.com/Puh00/finman-api/wiki/API-Documentation#delete)
@@ -126,7 +129,7 @@ The minimum you need for the invoice JSON:
     "telephone": "0760473396",
     "email": "appa@gmail.se"
   },
-  "invoiceItems": [
+  "items": [
     {
       "name": "Mayonnaise",
       "price": 54,
@@ -229,6 +232,106 @@ The GET-method fetches both all sent invoices and all received invoices as it sh
 ```
 
 ***
+# Customer
+
+```javascript
+import axios from "axios";
+
+const CUSTOMER_API_BASE_URL = "https://finman-api.herokuapp.com/api/customer/";
+
+class CustomerService {
+  createCustomer(product) {
+    return axios.post(CUSTOMER_API_BASE_URL, product);
+  }
+
+  getCustomers(email) {
+    return axios.get(CUSTOMER_API_BASE_URL + email, {
+      validateStatus: function (status) {
+        return status < 400; // Resolve only if the status code is less than 400
+      },
+    });
+  }
+}
+
+export default new CustomerService();
+```
+
+## POST
+
+Creates a customer for the specified account
+
+### HTTP Status responses
+
+- CREATED (201)
+  - If the customer was created successfully
+- BAD_REQUEST (400)
+  - See details in the error message
+
+### Example request body
+
+```json
+{
+  "owner":"appa@gmail.se",
+  "customer":{
+    "name":"My dude",
+    "address":"Frogroad 69",
+    "zipCode":"42069",
+    "city":"Frogger City",
+    "country":"Frogger Land",
+    "telephone":"0725778484",
+    "email":"frogger@wednesday.com"
+  }
+}
+```
+## GET
+
+Retrieves all of the customers created by the specified account
+
+### PathVariables
+
+- {email} =: the mail address of the account
+
+### HTTP Status responses
+
+- OK (200)
+  - If the backend managed to retrieve the customers
+- NOT_FOUND (404)
+  - If the account has no customer
+- BAD_REQUEST (400)
+  - See details in the error message
+
+### Example response body
+
+```json
+[
+  {
+    "email":"appa@gmail.se",
+    "customer":{
+      "name":"Elizabeth Elizabethson",
+      "address":"England Road P 201",
+      "zipCode":"4422",
+      "city":"London",
+      "country":"LITTLE AMERICA",
+      "telephone":"7025263243",
+      "email":"brexit@london.uk"
+    }
+  },
+  {
+    "email":"appa@gmail.se",
+    "customer":{
+      "name":"Dante",
+      "address":"Hell District 678",
+      "zipCode":"666666",
+      "city":"Heaven",
+      "country":"Hell",
+      "telephone":"7012356671",
+      "email":"berti@hotmail.se"
+    }
+  }
+]
+```
+
+***
 # Products
 
 ```javascript
@@ -241,15 +344,15 @@ class ProductService {
     return axios.post(PRODUCT_API_BASE_URL, product);
   }
 
-  getProducts(ownerId) {
-    return axios.get(PRODUCT_API_BASE_URL + ownerId);
+  getProducts(owner) {
+    return axios.get(PRODUCT_API_BASE_URL + owner);
   }
 
-  updateProduct(oldName, product) {
-    return axios.put(PRODUCT_API_BASE_URL + product.owner + "/" + oldName, product);
+  updateProduct(owner, name, product) {
+    return axios.put(PRODUCT_API_BASE_URL + owner + "/" + name, product);
   }
 
-  deleteProduct(ownerId, itemName) {
+  deleteProduct(owner, name) {
     return axios.delete(PRODUCT_API_BASE_URL + ownerId + "/" + itemName);
   }
 }
@@ -283,7 +386,7 @@ Retrieves all of the products belonging to the specified account
 
 ### PathVariables
 
-- {ownerId} =: the mail address of the account
+- {owner} =: the mail address of the account
 
 ### HTTP Status responses
 
@@ -325,8 +428,8 @@ Updates a product
 
 ### PathVariables
 
-- {product.owner} =: the mail address of the account
-- {oldName}       =: the previous name of the product
+- {owner} =: the mail address of the account
+- {name} =: the name of the product to be updated
 
 ### Example request body
 
@@ -353,8 +456,8 @@ Deletes a product
 
 ### PathVariables
 
-- {ownerId}  =: the mail address of the account
-- {itemName} =: the name of the product
+- {owner}  =: the mail address of the account
+- {name} =: the name of the product to be deleted
 
 ### HTTP Status responses
 
