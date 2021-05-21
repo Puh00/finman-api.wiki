@@ -271,7 +271,7 @@ Creates a customer for the specified account
 
 ```json
 {
-  "owner":"appa@gmail.se",
+  "email":"appa@gmail.se",
   "customer":{
     "name":"My dude",
     "address":"Frogroad 69",
