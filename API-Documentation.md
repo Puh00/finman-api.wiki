@@ -6,10 +6,10 @@
   - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation#get)
 - [Customer](https://github.com/Puh00/finman-api/wiki/API-Documentation#customer)
   - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post-2)
-  - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation#get)
+  - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation#get-1)
 - [Products](https://github.com/Puh00/finman-api/wiki/API-Documentation#products)
   - [POST](https://github.com/Puh00/finman-api/wiki/API-Documentation#post-3)
-  - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation#get)
+  - [GET](https://github.com/Puh00/finman-api/wiki/API-Documentation#get-2)
   - [PUT](https://github.com/Puh00/finman-api/wiki/API-Documentation#put)
   - [DELETE](https://github.com/Puh00/finman-api/wiki/API-Documentation#delete)
 
